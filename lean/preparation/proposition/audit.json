@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零与一的阶乘同为一，首两项同为二。二的阶乘加一是三，这三个下标构成固定有限前缀。",
+      "clause": "factorial-plus-one",
+      "conclusion": "本站询问这一支的强幂下标是否有限，冻结目标断言存在一个下标界，从该界开始各项都不是强幂数。",
+      "definitions": "Nat.factorial n 是自然数阶乘，式中在阶乘完成后加一，因而数列项准确对应印刷的阶乘正号一支。",
+      "dependencies": "使用自然数阶乘及加法。固定 Formal Conjectures 第 49–53 行将 factorial_add_one 单独登记。",
+      "hypotheses": "写成自然数阶乘加一后，各项都至少为二，原题要求的正整数范围对每个下标自动满足。",
+      "nonvacuity": "四的阶乘加一是二十五，素因子五的平方整除它，说明所选数列确实含有强幂项。",
+      "quantifiers": "原文以自然下标 n 计数，冻结 Lean 对尾部的每个自然数 n 检验同一数列，保留计数对象。",
+      "scope_and_credit": "Erdős 印刷页 32 同时写出指数族与阶乘族的 ±。本条证据覆盖其 n!+1 分问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一没有素因子，按正整数定义为强幂数。零在双语定义的范围外，且阶乘加一从不取零或一。",
+      "clause": "prime-square-divisibility",
+      "conclusion": "内部全称谓词刻画当前项为强幂数。它的否定等价于存在一个素因子只以一次幂出现。",
+      "definitions": "对正整数 m，强幂的含义是所有素因子的指数至少为二。p ^ 2 ∣ m 正好表达所需的平方整除。",
+      "dependencies": "固定上游的 Nat.Powerful 是 Nat.Full 2。对非零自然数，primeFactors 的成员恰为整除它的素数。",
+      "hypotheses": "自然数素性与整除是蕴含的前提。被检验的数 m = n!+1 恒正，满足冻结双语定义的适用条件。",
+      "nonvacuity": "二十五的唯一素因子五以二次幂出现。七的素因子七只出现一次。两值均由冻结数列取得。",
+      "quantifiers": "对每个自然数 p，先要求 p 为素数，再在 p 整除当前项时要求 p 的平方整除当前项。",
+      "scope_and_credit": "Er76d 印刷页 31 给出普通强幂数的定义背景，Erdős Problems #936 也明确写出平方整除条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0,1,2 依次给 2,2,3，均非强幂。若强幂下标集合为空，N = 3 也可直接作为见证。",
+      "clause": "finite-prefix-and-tail",
+      "conclusion": "若 S 有限，可选越过 S 的尾部起点。若存在这样的起点，则 S 包含于有限前缀，完成双向推导。",
+      "definitions": "有限前缀为自然数 0 到 N−1。有限且非空的强幂下标集合有最大元，可从其后选择尾部起点。",
+      "dependencies": "用自然数有界子集有限和有限集存在上界的性质。固定 Lean 中 atTop.Eventually 对应同一尾部量词。",
+      "hypotheses": "N ≥ 3 只约束所选见证。任何可用起点都能向后移到与三的较大值，并保持尾部性质。",
+      "nonvacuity": "所有自然数阈值后仍有下标。n = 4 给出强幂数二十五，因此有解时阈值还须越过四。",
+      "quantifiers": "存在一个自然数 N 满足 N ≥ 3，并对所有 n ≥ N 施加同一个非强幂条件，等价于强幂下标集合有限。",
+      "scope_and_credit": "原刊以有限多个 n 表述预期。阈值三是站内等价写法的一部分，保留了原分问的自然数下标范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任意有限组强幂样例都有共同上界，单个强幂值二十五也只对小阈值给出反例。无界见证须覆盖每个阈值。",
+      "clause": "negation-unbounded-indices",
+      "conclusion": "肯定方向给出一个统一的尾部界。否定方向对任意指定界给出该界以上的强幂下标。两个方向都回答本分问。",
+      "definitions": "每个自然数界以上都有强幂下标，等价于强幂下标集合无界，也等价于此自然数子集无限。",
+      "dependencies": "此处需要经典逻辑和自然数有限性判据。条件性文献可用于 abc 蕴含目标的论证，属于外部数学依据。",
+      "hypotheses": "使用经典量词否定把尾部命题的否定展开。冻结目标与其否定均无关于 abc 猜想的额外公理前提。",
+      "nonvacuity": "每个自然数界确实存在可供检验的下标。否定目标还须在这些下标里找到满足素因子平方判据的见证。",
+      "quantifiers": "经典否定给出每个 N ≥ 3 都存在 n ≥ N 使当前项强幂。对任意自然数 B 取 N = max(3,B)，即可得到 n ≥ B。",
+      "scope_and_credit": "Cushing–Pascoe 引理 4.3 取 k=1，CrowdMath 定理 2.4 取 r=k=1，二者对本分支给出 abc 条件肯定答案。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4aa3d4c8166cc38f9bbaa285405dd63cff91f0fe999643c29f8b152bf281afe4",
+  "repository": "lean4human/L4H-20261214-223232-27BF-PowerfulFactorialsPlusOneAreFinite",
+  "reviewer_operation": "site-review-lRHkPkW0urozQFWP5h9aYai5Ea9-uTMx9L_9jjey-DY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Er76d 印刷页 32 的影像明确给出两族及各自的 ±，其有限性陈述等价于四个分问各自有限。冻结稿第 5、31 行明确固定阶乘正号一支。对 S = {n ∈ ℕ | n!+1 是强幂数}，固定 Lean 目标当且仅当 S 有限。有限时可在最大下标之后选取 N ≥ 3，空集可取 3。反向将 S 纳入有限前缀。目标的经典否定当且仅当每个自然数界以上都有 S 的元素。第 13、35 行的强幂谓词与 Target.lean 第 6–7 行逐条件对应，n!+1 的正性处理定义边界。Formal Conjectures 固定版本第 32–35、49–53 行独立确认该分支与最终非强幂的表述。",
+  "source_digest": "0f512bc01e56b0682f7afcfd1d399ea271a422fb0043f617e7fd94f64027423d",
+  "target_id": "proposition"
+}
