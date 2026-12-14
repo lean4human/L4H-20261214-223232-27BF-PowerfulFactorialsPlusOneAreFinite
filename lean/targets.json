@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "95fe957a870aa97c7e87a0c6ad98c934b4c5bb029edc5325bc89eed36c75ca43",
-      "source": {
-        "revision": "945ff1af6e23753f06fb1a4870bfa5c75b690edd",
-        "path": "README.md",
-        "sha256": "0f512bc01e56b0682f7afcfd1d399ea271a422fb0043f617e7fd94f64027423d",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for factorials plus one.",
-        "prior_credit": "Under the abc conjecture David Cushing and J. E. Pascoe obtained this case in Theorem 4.1 and Lemma 4.3. P. A. CrowdMath’s Theorem 2.4 also implies this case. The Formal Conjectures authors recorded the finiteness statement in Lean."
-      },
       "reading": {
         "en": {
           "statement": "Are there only finitely many indices $n$ for which $n!+1$ is a powerful positive integer?",
@@ -35,7 +23,43 @@
           "title": "阶乘加一中强幂数的有限性（Erdős 第 936 题）",
           "value": "该目标刻画阶乘加一产生强幂数的下标是否有限。其否定断言任意大的下界以上仍有下标产生强幂数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = 0,1,2 的值依次为 2,2,3，均有一次幂素因子。n = 4 时 n!+1 = 25 是强幂数，任何可用的尾部起点都至少为 5。",
+        "correspondence": {
+          "conclusion": "令 S = {n ∈ ℕ | n!+1 是强幂数}。S 有限等价于存在 N ≥ 3，使所有 n ≥ N 都在 S 之外。经典否定等价于 ∀ B ∈ ℕ, ∃ n ≥ B, n ∈ S。",
+          "correspondence": "对非空有限 S 取 N = max(3, 1 + max S)，S 为空时取 N = 3。反向由 S ⊆ {0,…,N−1} 得有限性。否定时从 max(3,B) 以上取见证。",
+          "definitions": "印刷页 31 的定义及 Erdős Problems #936 用的是通常的强幂数。对正整数 m，每个整除 m 的素数 p 都须满足 p² ∣ m。冻结目标在 m = n!+1 展开这个谓词。",
+          "hypotheses": "指标遍历自然数，因而 n!+1 恒为正。3 ≤ N 约束可选的尾部起点。abc 猜想仅用于引文中的条件结果。",
+          "reviewer": "site-review-lRHkPkW0urozQFWP5h9aYai5Ea9-uTMx9L_9jjey-DY",
+          "scope": "原刊的四个有限性分问可分别判定。冻结稿明确选择 n!+1，并用同一命题的两个方向完整表达这条分问的肯定答案和否定答案。",
+          "source_statement": "Er76d 印刷页 32（PDF 第 8 页）靠下的段落同时列出 2^n ± 1 与 n! ± 1，并写道 “One would expect that these numbers can be powerful for only a finite number of n.”"
+        },
+        "dependencies": "站内目标用 Mathlib 的 Nat.factorial、Nat.Prime、幂和整除。固定 Formal Conjectures 声明及两篇 abc 文献提供释义和背景，站内目标本身无 abc 前提。",
+        "domains": "下标、尾部起点与素数变量都取自然数。阶乘加一至少为 2，故本题的强幂判据始终应用于正整数。",
+        "evidence": {
+          "audit_sha256": "9084af17876c563fbb64c3c6cadef87634a4e25bb08d246951f72d500fed35c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4aa3d4c8166cc38f9bbaa285405dd63cff91f0fe999643c29f8b152bf281afe4"
+        },
+        "nonvacuity": "对每个自然数 N 都有尾部下标。4!+1 = 25 和 3!+1 = 7 在该数列内分别满足和不满足强幂谓词，展示定义的两个取值。",
+        "preparer": "site-publication-945ff1af6e23753f06fb1a4870bfa5c75b690edd",
+        "reviewer": "site-review-lRHkPkW0urozQFWP5h9aYai5Ea9-uTMx9L_9jjey-DY",
+        "source_sha256": "0f512bc01e56b0682f7afcfd1d399ea271a422fb0043f617e7fd94f64027423d",
+        "target_digest": "95fe957a870aa97c7e87a0c6ad98c934b4c5bb029edc5325bc89eed36c75ca43"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 32 (PDF p. 8), the finiteness expectation in the sentence beginning “One would expect”, for factorials plus one.",
+        "path": "README.md",
+        "prior_credit": "Under the abc conjecture David Cushing and J. E. Pascoe obtained this case in Theorem 4.1 and Lemma 4.3. P. A. CrowdMath’s Theorem 2.4 also implies this case. The Formal Conjectures authors recorded the finiteness statement in Lean.",
+        "revision": "945ff1af6e23753f06fb1a4870bfa5c75b690edd",
+        "sha256": "0f512bc01e56b0682f7afcfd1d399ea271a422fb0043f617e7fd94f64027423d"
+      },
+      "state": "ready",
+      "target_digest": "95fe957a870aa97c7e87a0c6ad98c934b4c5bb029edc5325bc89eed36c75ca43"
     }
   }
 }
